@@ -1,3 +1,22 @@
+## v1.5.13 — 2026-12-10
+
+- 將網站使用的 ExtraBold／Heavy 字重降為 Bold（700），包含首頁標題、類別標籤、任務重點與操作按鈕；Regular（400）維持不變。
+- `styles.css` 移除 ExtraBold／Heavy 的 `@font-face` 宣告，保留 LINE Seed TW／EN 的 Regular 和 Bold 版本。
+- 更新網站與 Service Worker 快取版本；未部署 GitHub。
+
+## v1.5.12 — 2026-12-10
+
+- 首頁與五類任務內頁統一為 `max-width: 880px`，左右邊界對齊。桌面與平板橫向維持三張＋兩張卡片排列，微調卡片水平內距以減少擁擠。
+- 已確認網站透過獨立 `styles.css` 使用 `@font-face` 載入 LINE Seed TW 與 LINE Seed Sans EN 的 WOFF2 各字重。字型資產需由網站擁有者從其原始字型壓縮檔自行部署到 `fonts/`；本次網站 ZIP 不內含字型。
+- 保留 PWA 功能與快取策略，更新網站版本及快取名稱；尚未上傳 GitHub。
+
+## v1.5.12 — 2026-12-09
+
+- 桌面與 iPad 橫向首頁改用緊湊版面：縮減頁首、任務卡的高度、卡片間距與 PWA 安裝列的高度，讓五個入口更容易在單一畫面看完。
+- 保留桌面三張＋兩張的配置；較窄的橫向平板也採同樣排列。手機與直向平板保留舒適字級及自然捲動。
+- 卡片操作區仍保留至少約 42–43px 點擊高度；其他任務頁與互動邏輯不變。
+- 更新 PWA 版本及 Service Worker 快取；本地預覽，尚未部署 GitHub。
+
 ## v1.5.10 — 2026-12-09
 
 - PWA 安裝說明改為三項 `<ul><li>` 列表，分別說明 iPhone／iPad、Android 與電腦安裝方法。
@@ -39,7 +58,7 @@
 
 # 英文學習任務站（English Learning Hub）
 
-**目前版本：v1.5.10**  
+**目前版本：v1.5.13**  
 **更新日期：2026-12-09**  
 **部署形式：GitHub Pages 靜態網站／PWA**
 
@@ -61,6 +80,8 @@
 
 | 日期 | 階段／版本 | 更新內容 |
 | --- | --- | --- |
+| 2026-12-10 | **v1.5.13** | 全站 ExtraBold／Heavy 統一改為 Bold 700。 |
+| 2026-12-10 | **v1.5.12** | 首頁與其他任務頁水平邊距對齊，WOFF2 字型載入設定核對，更新快取版本。 |
 | 2026-12-09 | **v1.5.8** | 網站主色統一為綠 RGB(80,134,126) 與橘 RGB(201,110,68)；重製 favicon／PWA／Apple 圖示；修正加入主畫面展開按鈕同時出現＋和－的問題；更新離線快取。 |
 | 2026-12-09 | **v1.5.7** | 首頁五大任務入口採編輯式卡片設計、移除 Emoji；重製 App／頁籤圖示、更新頁籤標題及 PWA 快取。 |
 | 2026-12-09 | **v1.5.6** | 將 CSS 獨立為 styles.css；縮減首頁頂部留白；藍色操作文字調整為深綠色；修正瀏覽器上一頁／下一頁導航；更新 PWA 快取。 |
@@ -90,10 +111,10 @@
 
 ## 部署到 GitHub Pages
 
-1. 解壓縮 `english-learning-hub-v1.5.8.zip`。
+1. 解壓縮 `english-learning-hub-v1.5.12.zip`。
 2. 將 **`index.html`、`styles.css`、`sw.js`、`manifest.webmanifest`、`favicon.ico`、`README.md` 與整個 `icons/` 資料夾** 放到 GitHub Repository 根目錄（不要將外層版本資料夾一起上傳）。
 3. 在 GitHub **Settings → Pages → Build and deployment**，選擇 `Deploy from a branch`、`main`、`/(root)`。
-4. 等 GitHub Pages 完成部署，開啟原本網站網址確認頁尾為 **v1.5.8**。
+4. 等 GitHub Pages 完成部署，開啟原本網站網址確認頁尾為 **v1.5.11**。
 5. 若已安裝 PWA，透過更新提示重新載入；舊版本也可能需重新開啟或重新整理以取得更新。
 
 > 更新已存在的網站時不必更換網址或 QR Code；也不要把含版本號的 ZIP 檔名改成首頁檔名。只需將 ZIP 中的 `index.html` 放在部署根目錄。
