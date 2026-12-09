@@ -1,3 +1,34 @@
+## v1.5.10 — 2026-12-09
+
+- PWA 安裝說明改為三項 `<ul><li>` 列表，分別說明 iPhone／iPad、Android 與電腦安裝方法。
+- 移除文法頁底部重複的「英文學習任務站 · 可在手機、平板與電腦使用」。
+- 保留其他功能與版面，更新 Service Worker 快取與版本顯示。
+- 本地預覽版本，尚未部署 GitHub。
+
+## v1.5.9 — 2026-12-09
+
+- 「加入手機主畫面」仍預設收合；展開後直接顯示安裝說明，移除第二層「查看安裝方式」按鈕與切換程式。
+- CSS 加入 LINE Seed TW（中文）與 LINE Seed Sans EN（英文）的 `@font-face` 路徑，主要使用 Regular 400、Bold 700、ExtraBold 800 字重，調整首頁、任務卡及按鈕字重。
+- **字型檔案不隨本次 ZIP 提供。** 請從你原先提供的兩份 LINE Seed 壓縮檔取出指定的 WOFF2 檔放入 `fonts/`，完整說明見 `fonts/README.md`；放入後一起上傳 GitHub 才能讓所有學生使用，也才能離線快取。
+- 同步更新版本與 Service Worker 快取名稱；未部署 GitHub。
+
+## v1.5.8 — 2026-12-09
+
+- 統一色票：綠色 `#50867E` / RGB(80,134,126)，橘色 `#C96E44` / RGB(201,110,68)。
+- 同步更新 App 圖示、SVG favicon、ICO favicon、Apple Touch Icon、maskable icon 與瀏覽器 theme-color。
+- 修正「加入手機主畫面」收合符號：關閉時只出現 `+`，展開時只出現 `−`。
+- CSS 繼續獨立於 `styles.css`；更新 PWA 快取版本以確保檔案同步。
+- 本地預覽版，未替使用者部署 GitHub。
+
+## v1.5.7 — 2026-12-09
+
+- 首頁依照確認的編輯式卡片設計改版：`01 / SPEAKING` 至 `05 / GRAMMAR`；移除首頁 Emoji，改用英文編號與文字層次。
+- 純色、細框、白色卡片，綠色與橘色操作區；五張卡片同等權重，不套用預設選取外框。
+- 桌面/iPad 橫向三欄＋兩欄、平板直向兩欄、手機單欄；保留小尺寸適用的間距。
+- 重製 PWA App 圖示（深綠底、白色 A＋書本、橘色方塊，無漸層），同步更新 favicon.ico、SVG favicon、Apple Touch Icon。
+- 網頁頁籤標題更新為「英文學習任務站｜五大英文自學任務」，同步更新 manifest 名稱、theme color 和 Service Worker 快取版本。
+- 保留五大任務內容、AI 文法提示詞、213 題寫作抽籤、瀏覽器上一頁與可收合安裝說明；僅提供本地預覽，未部署 GitHub。
+
 ## v1.5.6 — 2026-12-09
 
 - 將全部內嵌 CSS 獨立為 `styles.css`，並將其加入 Service Worker 離線預快取。
@@ -8,7 +39,7 @@
 
 # 英文學習任務站（English Learning Hub）
 
-**目前版本：v1.5.6**  
+**目前版本：v1.5.10**  
 **更新日期：2026-12-09**  
 **部署形式：GitHub Pages 靜態網站／PWA**
 
@@ -30,6 +61,8 @@
 
 | 日期 | 階段／版本 | 更新內容 |
 | --- | --- | --- |
+| 2026-12-09 | **v1.5.8** | 網站主色統一為綠 RGB(80,134,126) 與橘 RGB(201,110,68)；重製 favicon／PWA／Apple 圖示；修正加入主畫面展開按鈕同時出現＋和－的問題；更新離線快取。 |
+| 2026-12-09 | **v1.5.7** | 首頁五大任務入口採編輯式卡片設計、移除 Emoji；重製 App／頁籤圖示、更新頁籤標題及 PWA 快取。 |
 | 2026-12-09 | **v1.5.6** | 將 CSS 獨立為 styles.css；縮減首頁頂部留白；藍色操作文字調整為深綠色；修正瀏覽器上一頁／下一頁導航；更新 PWA 快取。 |
 | 2026-12-09 | **v1.5.5** | 精簡文法第一步提示詞（刪除關於不安排 5 題測驗的說明）；移除寫作題庫前的冗長介紹；依原版任務指南保留橘色重點文字（數量、關鍵動作等）。 |
 | 2026-12-09 | **v1.5.4** | 移除教師分享用 QR Code 整個區塊及其按鈕、相關生成程式碼；其他功能保留。 |
@@ -57,10 +90,10 @@
 
 ## 部署到 GitHub Pages
 
-1. 解壓縮 `english-learning-hub-v1.5.5.zip`。
-2. 將 **`index.html`、`sw.js`、`manifest.webmanifest`、`favicon.ico`、`README.md` 與整個 `icons/` 資料夾** 放到 GitHub Repository 根目錄（不要將外層版本資料夾一起上傳）。
+1. 解壓縮 `english-learning-hub-v1.5.8.zip`。
+2. 將 **`index.html`、`styles.css`、`sw.js`、`manifest.webmanifest`、`favicon.ico`、`README.md` 與整個 `icons/` 資料夾** 放到 GitHub Repository 根目錄（不要將外層版本資料夾一起上傳）。
 3. 在 GitHub **Settings → Pages → Build and deployment**，選擇 `Deploy from a branch`、`main`、`/(root)`。
-4. 等 GitHub Pages 完成部署，開啟原本網站網址確認頁尾為 **v1.5.5**。
+4. 等 GitHub Pages 完成部署，開啟原本網站網址確認頁尾為 **v1.5.8**。
 5. 若已安裝 PWA，透過更新提示重新載入；舊版本也可能需重新開啟或重新整理以取得更新。
 
 > 更新已存在的網站時不必更換網址或 QR Code；也不要把含版本號的 ZIP 檔名改成首頁檔名。只需將 ZIP 中的 `index.html` 放在部署根目錄。
@@ -69,6 +102,7 @@
 
 ```text
 index.html                # 入口、文法工具、寫作題庫及互動邏輯
+styles.css                # 網頁版型、各類任務與 RWD 樣式
 manifest.webmanifest      # PWA 名稱、顏色、圖示、啟動設定
 sw.js                     # 離線快取與更新控制
 favicon.ico               # 瀏覽器圖示
@@ -83,6 +117,6 @@ README.md                 # 專案說明及版本紀錄
 - 在 HTTPS 的 GitHub Pages 網址測試加入主畫面、網路離線後的內容存取與下一版的更新提示。
 - 本機直接點開 `index.html` 可檢視基本功能，但 `file://` **無法完整測試 Service Worker**。
 
-## v1.5.5 本地預覽
+## v1.5.7 本地預覽
 
 請先直接開啟 `index.html` 查看五個入口、題庫與提示詞功能，確認後才自行上傳 GitHub；本地 `file://` 無法完整測試 PWA 安裝與離線快取。文法三步驟已整合任務規則及 AI 提示詞，學生按照頁面順序操作即可。

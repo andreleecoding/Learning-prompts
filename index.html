@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="#32776B" name="theme-color"/>
+<meta content="#50867E" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
 <meta content="英文任務站" name="apple-mobile-web-app-title"/>
@@ -12,9 +12,9 @@
 <link href="./icons/icon.svg" rel="icon" type="image/svg+xml"/>
 <link href="./favicon.ico" rel="icon" sizes="any"/>
 <link href="./icons/apple-touch-icon.png" rel="apple-touch-icon"/>
-<meta content="1.5.5" name="application-version"/>
-<meta content="英文學習任務站：文法三步驟提示詞與寫作題目抽籤。" name="description"/>
-<title>英文學習任務站｜文法・寫作</title>
+<meta content="1.5.10" name="application-version"/>
+<meta content="英文學習任務站：口說、聽力、閱讀、寫作、文法五大自學任務指南。" name="description"/>
+<title>英文學習任務站｜五大英文自學任務</title>
 <link rel="stylesheet" href="./styles.css"/>
 
 </head>
@@ -23,18 +23,22 @@
 <section aria-labelledby="home-title" class="view" id="home-view">
 <header class="head home-hero"><div class="eyebrow">ENGLISH LEARNING · ACTIVITY HUB</div><h1 id="home-title">英文學習任務站</h1><p class="subtitle">選擇今天指定的任務類別，查看規則與練習內容。</p></header>
 <div class="entry-grid five-grid">
-<button class="entry" data-view="speaking" type="button"><span aria-hidden="true" class="entry-icon">🎙️</span><span class="entry-name">口說</span><span class="entry-desc">六種任務選項，任選三個</span><span class="entry-go">查看任務指南 →</span></button>
-<button class="entry" data-view="listening" type="button"><span aria-hidden="true" class="entry-icon">🎧</span><span class="entry-name">聽力</span><span class="entry-desc">六種任務選項，任選三個</span><span class="entry-go">查看任務指南 →</span></button>
-<button class="entry" data-view="reading" type="button"><span aria-hidden="true" class="entry-icon">📚</span><span class="entry-name">閱讀</span><span class="entry-desc">八種任務選項，任選三個</span><span class="entry-go">查看任務指南 →</span></button>
-<button class="entry" data-view="writing" type="button"><span aria-hidden="true" class="entry-icon">📝</span><span class="entry-name">寫作</span><span class="entry-desc">三步驟寫作，並可瀏覽或抽選題目</span><span class="entry-go">查看題目＋任務指南 →</span></button>
-<button class="entry" data-view="grammar" type="button"><span aria-hidden="true" class="entry-icon">✏️</span><span class="entry-name">文法</span><span class="entry-desc">三步驟學習與 AI 提示詞工具</span><span class="entry-go">查看學習＋提示詞 →</span></button>
+<button class="entry entry-green" data-view="speaking" type="button"><span class="entry-kicker"><span class="entry-index">01</span><span class="entry-slash">/</span><span class="entry-en">SPEAKING</span></span><span class="entry-name">口說</span><span class="entry-desc">六種任務選項，任選三個</span><span class="entry-go"><span>查看任務指南</span><span aria-hidden="true" class="entry-arrow">→</span></span></button>
+<button class="entry entry-green" data-view="listening" type="button"><span class="entry-kicker"><span class="entry-index">02</span><span class="entry-slash">/</span><span class="entry-en">LISTENING</span></span><span class="entry-name">聽力</span><span class="entry-desc">六種任務選項，任選三個</span><span class="entry-go"><span>查看任務指南</span><span aria-hidden="true" class="entry-arrow">→</span></span></button>
+<button class="entry entry-green" data-view="reading" type="button"><span class="entry-kicker"><span class="entry-index">03</span><span class="entry-slash">/</span><span class="entry-en">READING</span></span><span class="entry-name">閱讀</span><span class="entry-desc">八種任務選項，任選三個</span><span class="entry-go"><span>查看任務指南</span><span aria-hidden="true" class="entry-arrow">→</span></span></button>
+<button class="entry entry-orange" data-view="writing" type="button"><span class="entry-kicker"><span class="entry-index">04</span><span class="entry-slash">/</span><span class="entry-en">WRITING</span></span><span class="entry-name">寫作</span><span class="entry-desc">三步驟寫作，並可瀏覽或抽選題目</span><span class="entry-go"><span>查看題目＋任務指南</span><span aria-hidden="true" class="entry-arrow">→</span></span></button>
+<button class="entry entry-orange" data-view="grammar" type="button"><span class="entry-kicker"><span class="entry-index">05</span><span class="entry-slash">/</span><span class="entry-en">GRAMMAR</span></span><span class="entry-name">文法</span><span class="entry-desc">三步驟學習與 AI 提示詞工具</span><span class="entry-go"><span>查看學習＋提示詞</span><span aria-hidden="true" class="entry-arrow">→</span></span></button>
 </div>
 <details aria-label="加入手機主畫面" class="pwa-tools">
-<summary class="pwa-tools-summary"><span>📱 加入手機主畫面</span><span aria-hidden="true" class="pwa-plus">＋</span></summary>
+<summary class="pwa-tools-summary"><span class="pwa-summary-label"><span class="pwa-tag" aria-hidden="true">PWA</span><span>加入手機主畫面</span></span><span aria-hidden="true" class="pwa-plus"></span></summary>
 <div class="pwa-tools-content">
 <p class="small">安裝後可像 App 一樣開啟；首次連網載入完成後，五大任務指南與文法、寫作工具都能離線使用。</p>
-<div class="actions"><button class="action secondary" hidden="" id="install-app" type="button">安裝英文任務站</button><button aria-expanded="false" class="action secondary" id="install-help" type="button">查看安裝方式</button></div>
-<p class="small" hidden="" id="install-instructions">iPhone／iPad：使用 Safari 開啟網站，點「分享」→「加入主畫面」。Android：使用 Chrome 開啟網站，點選選單中的「安裝應用程式」或「新增至主畫面」。電腦：可在 Chrome／Edge 網址列或選單中選擇安裝。</p>
+<div class="actions"><button class="action secondary" hidden="" id="install-app" type="button">安裝英文任務站</button></div>
+<ul class="small install-instructions" id="install-instructions">
+<li>iPhone／iPad：使用 Safari 開啟網站，點「分享」→「加入主畫面」。</li>
+<li>Android：使用 Chrome 開啟網站，點選選單中的「安裝應用程式」或「新增至主畫面」。</li>
+<li>電腦：可在 Chrome／Edge 網址列或選單中選擇安裝。</li>
+</ul>
 <p aria-live="polite" class="small" id="pwa-install-status" role="status"></p>
 </div>
 </details>
@@ -93,7 +97,7 @@
 <div class="note">建議將第三步提示詞貼到第一步的<strong>同一個 AI 對話</strong>；如果開新對話，也會帶入你填寫的主題和語言結構。</div>
 </section>
 <p class="guide-footnote">AI 可以幫你解釋和出題，但任務紀錄必須由你自己理解後書寫。</p>
-<footer>英文學習任務站 · 可在手機、平板與電腦使用</footer>
+
 </section>
 <section class="view" hidden="" id="writing-view">
 <button class="back" data-view="home" type="button">← 返回五大任務選單</button>
@@ -112,7 +116,7 @@
 <footer>題目依照提供的《712件可寫的事》第 4–100 頁整理，保留原題號。</footer>
 </section>
 </main>
-<div aria-label="網站版本" class="app-version">英文學習任務站 · v1.5.6</div>
+<div aria-label="網站版本" class="app-version">英文學習任務站 · v1.5.10</div>
 <div hidden="" id="update-notice" role="status"><span>網站有新版本，可以更新。</span><button id="update-now" type="button">立即更新</button></div>
 <script>
 'use strict';
@@ -226,8 +230,6 @@ window.addEventListener('hashchange',()=>renderView(currentViewFromUrl()));
 // PWA: service worker works on HTTPS and localhost, not file:// previews.
 let installPrompt = null;
 const installButton = document.getElementById('install-app');
-const installHelp = document.getElementById('install-help');
-const instructions = document.getElementById('install-instructions');
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   installPrompt = event;
@@ -240,10 +242,6 @@ installButton.addEventListener('click', async () => {
   document.getElementById('pwa-install-status').textContent = choice.outcome === 'accepted' ? '已接受安裝。' : '可以稍後再安裝。';
   installPrompt = null;
   installButton.hidden = true;
-});
-installHelp.addEventListener('click', () => {
-  instructions.hidden = !instructions.hidden;
-  installHelp.setAttribute('aria-expanded', String(!instructions.hidden));
 });
 window.addEventListener('appinstalled', () => {
   installButton.hidden = true;

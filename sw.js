@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-learning-pwa-v1.5.6';
+const CACHE_NAME = 'english-learning-pwa-v1.5.10';
 const APP_SHELL = [
   './', './index.html', './styles.css', './manifest.webmanifest', './favicon.ico',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',

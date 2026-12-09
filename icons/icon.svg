@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
- <rect width="512" height="512" rx="112" fill="#345DD7"/>
- <circle cx="391" cy="123" r="67" fill="#6D91F1" opacity=".34"/>
- <path d="M90 149 Q172 122 253 161 Q331 120 422 149 V363 Q335 340 255 380 Q174 340 90 363Z" fill="#172F74" opacity=".20" transform="translate(0 13)"/>
- <path d="M93 147 Q172 120 253 158 V372 Q177 333 93 356Z" fill="#F6F9FF"/>
- <path d="M259 158 Q340 120 419 147 V356 Q337 333 259 372Z" fill="#FFFFFF"/>
- <path d="M256 161 V374" stroke="#A8C0FF" stroke-width="12" stroke-linecap="round"/>
- <path d="M130 240 H217 M130 269 H205 M130 298 H214" stroke="#7C9AEB" stroke-width="15" stroke-linecap="round"/>
- <path d="M307 292 L341 202 L374 292 M318 265 H363" fill="none" stroke="#345DD7" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
- <path d="M389 91 L399 119 L427 129 L399 139 L389 167 L379 139 L351 129 L379 119Z" fill="#F7C96B"/>
+<rect width="512" height="512" rx="92" fill="#50867E"/>
+<rect x="355" y="110" width="54" height="54" rx="5" fill="#C96E44"/>
+<path d="M218 145h76l82 192h-62l-16-42h-83l-16 42h-62L218 145zm39 56-26 52h51l-25-52z" fill="#FFFFFF"/>
+<path d="M97 339c55-16 119-12 159 25 40-37 104-41 159-25v69c-63-15-115-8-159 29-44-37-96-44-159-29v-69z" fill="none" stroke="#FFFFFF" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 367v66" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
 </svg>
