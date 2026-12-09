@@ -1,11 +1,15 @@
-const CACHE_NAME = 'english-learning-pwa-v1.5.13';
+const CACHE_NAME = 'english-learning-pwa-v1.5.14';
 const APP_SHELL = [
   './', './index.html', './styles.css', './manifest.webmanifest', './favicon.ico',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+  // Bypass HTTP cache when preparing the new version; don't reuse stale icons/CSS.
+  event.waitUntil(caches.open(CACHE_NAME).then(cache =>
+    cache.addAll(APP_SHELL.map(path => new Request(path, {cache: 'reload'})))
+  ));
+  // Do not auto-activate; the user may be editing a grammar prompt.
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -22,12 +26,14 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Always try fresh HTML on navigation; fall back to cached offline homepage.
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const response = await fetch(req);
-        if (response.ok) { const cache = await caches.open(CACHE_NAME); cache.put('./index.html', response.clone()); }
+        const response = await fetch(req, {cache:'no-store'});
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put('./index.html', response.clone());
+        }
         return response;
       } catch (_) {
         return (await caches.match('./index.html')) || Response.error();
@@ -35,8 +41,12 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
+  // Other static assets: prepared versioned app shell, fallback to network.
   event.respondWith(caches.match(req).then(hit => hit || fetch(req).then(response => {
-    if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(req, copy)); }
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+    }
     return response;
   })));
 });

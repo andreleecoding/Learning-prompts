@@ -8,14 +8,14 @@
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
 <meta content="英文任務站" name="apple-mobile-web-app-title"/>
-<link href="./manifest.webmanifest" rel="manifest"/>
-<link href="./icons/icon.svg" rel="icon" type="image/svg+xml"/>
-<link href="./favicon.ico" rel="icon" sizes="any"/>
-<link href="./icons/apple-touch-icon.png" rel="apple-touch-icon"/>
-<meta content="1.5.13" name="application-version"/>
+<link href="./manifest.webmanifest?v=1.5.14" rel="manifest"/>
+<link href="./icons/icon.svg?v=1.5.14" rel="icon" type="image/svg+xml"/>
+<link href="./favicon.ico?v=1.5.14" rel="icon" sizes="any"/>
+<link href="./icons/apple-touch-icon.png?v=1.5.14" rel="apple-touch-icon"/>
+<meta content="1.5.14" name="application-version"/>
 <meta content="英文學習任務站：口說、聽力、閱讀、寫作、文法五大自學任務指南。" name="description"/>
 <title>英文學習任務站｜五大英文自學任務</title>
-<link rel="stylesheet" href="./styles.css"/>
+<link rel="stylesheet" href="./styles.css?v=1.5.14"/>
 
 </head>
 <body>
@@ -116,8 +116,11 @@
 <footer>題目依照提供的《712件可寫的事》第 4–100 頁整理，保留原題號。</footer>
 </section>
 </main>
-<div aria-label="網站版本" class="app-version">英文學習任務站 · v1.5.13</div>
-<div hidden="" id="update-notice" role="status"><span>網站有新版本，可以更新。</span><button id="update-now" type="button">立即更新</button></div>
+<div aria-label="網站版本" class="app-version">英文學習任務站 · v1.5.14</div>
+<div hidden id="update-notice" role="status" aria-live="polite">
+  <span id="update-message">網站有新版本，已準備好更新。</span>
+  <div class="update-actions"><button id="update-later" type="button" class="update-later">稍後</button><button id="update-now" type="button">立即更新</button></div>
+</div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -249,25 +252,72 @@ window.addEventListener('appinstalled', () => {
 });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', async () => {
+    const updateNotice = document.getElementById('update-notice');
+    const updateNow = document.getElementById('update-now');
+    const updateLater = document.getElementById('update-later');
+    const updateMessage = document.getElementById('update-message');
+    let refreshing = false;
+    let approvedUpdate = false;
+    let lastCheck = 0;
+    let deferredWorker = null;
+    let registration;
+    const showUpdate = worker => {
+      // An initial first-time install should not interrupt the visitor.
+      if (!worker || !navigator.serviceWorker.controller) return;
+      deferredWorker = worker;
+      updateNotice.hidden = false;
+      updateMessage.textContent = '新版已準備好，可以立即更新。';
+      updateNow.disabled = false;
+      updateNow.textContent = '立即更新';
+    };
+    updateLater.addEventListener('click', () => { updateNotice.hidden = true; });
+    updateNow.addEventListener('click', () => {
+      // Only switch active workers after the visitor explicitly approves.
+      if (!deferredWorker) return;
+      approvedUpdate = true;
+      updateNow.disabled = true;
+      updateNow.textContent = '更新中…';
+      deferredWorker.postMessage({ type: 'SKIP_WAITING' });
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // Never reload while students are typing, unless they chose to update.
+      if (approvedUpdate && !refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
     try {
-      const registration = await navigator.serviceWorker.register('./sw.js');
-      const updateNotice = document.getElementById('update-notice');
-      const notify = worker => {
-        if (!worker || !navigator.serviceWorker.controller) return;
-        updateNotice.hidden = false;
-        document.getElementById('update-now').onclick = () => worker.postMessage({type:'SKIP_WAITING'});
-      };
-      if (registration.waiting) notify(registration.waiting);
+      // Avoid stale intermediate caches when checking the worker script.
+      registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+      if (registration.waiting) showUpdate(registration.waiting);
       registration.addEventListener('updatefound', () => {
         const worker = registration.installing;
-        if (worker) worker.addEventListener('statechange', () => {
-          if (worker.state === 'installed') notify(worker);
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed') showUpdate(registration.waiting || worker);
         });
       });
-      let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) { refreshing = true; window.location.reload(); }
+      const checkForUpdates = async (force = false) => {
+        if (!navigator.onLine) return;
+        const now = Date.now();
+        if (!force && now - lastCheck < 30000) return;
+        lastCheck = now;
+        try {
+          await registration.update();
+          if (registration.waiting && !deferredWorker) showUpdate(registration.waiting);
+        } catch (err) { console.warn('PWA update check unavailable:', err); }
+      };
+      // Opening, returning from background and reconnecting all check for updates.
+      await checkForUpdates(true);
+      window.addEventListener('pageshow', () => checkForUpdates());
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkForUpdates();
       });
+      window.addEventListener('online', () => checkForUpdates(true));
+      window.addEventListener('focus', () => checkForUpdates());
+      setInterval(() => {
+        if (document.visibilityState === 'visible') checkForUpdates();
+      }, 30 * 60 * 1000);
     } catch(err) { console.warn('PWA registration unavailable:', err); }
   });
 }
