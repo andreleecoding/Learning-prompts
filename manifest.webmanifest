@@ -1,13 +1,13 @@
 {
-  "name": "英文學習任務站｜文法・寫作",
+  "name": "英文學習任務站｜口說・聽力・閱讀・寫作・文法",
   "short_name": "英文任務站",
-  "description": "文法互動學習提示詞、寫作題目列表與隨機抽籤。",
+  "description": "五大英文自學任務指南、文法 AI 提示詞與寫作題目抽籤。",
   "lang": "zh-TW",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F6F8FC",
-  "theme_color": "#345DD7",
+  "theme_color": "#32776B",
   "icons": [
     {
       "src": "./icons/icon-192.png",

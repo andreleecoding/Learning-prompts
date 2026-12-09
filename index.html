@@ -1,119 +1,119 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#345DD7">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="英文任務站">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
-<link rel="icon" href="./favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<meta name="application-version" content="1.4.0">
-<meta name="description" content="英文學習任務站：文法三步驟提示詞與寫作題目抽籤。">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#32776B" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="英文任務站" name="apple-mobile-web-app-title"/>
+<link href="./manifest.webmanifest" rel="manifest"/>
+<link href="./icons/icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="./favicon.ico" rel="icon" sizes="any"/>
+<link href="./icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="1.5.5" name="application-version"/>
+<meta content="英文學習任務站：文法三步驟提示詞與寫作題目抽籤。" name="description"/>
 <title>英文學習任務站｜文法・寫作</title>
-<style>
-:root{color-scheme:light;--ink:#17233a;--muted:#64748b;--blue:#345dd7;--blue-dark:#2548aa;--line:#dce3ee;--paper:#fff;--bg:#f6f8fc;--soft:#edf2ff;--green:#116d54}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}button,textarea,input{font:inherit}button{cursor:pointer}main{width:min(880px,100%);margin:auto;padding:24px 16px 76px}.head{margin-bottom:22px}.eyebrow{font-weight:800;color:var(--blue);letter-spacing:.12em;font-size:.78rem}h1{font-size:clamp(1.65rem,5vw,2.35rem);line-height:1.25;margin:6px 0 10px;letter-spacing:-.03em}.subtitle{margin:0;color:var(--muted)}.panel,.step{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 14px #162e5c09}.panel{padding:22px;margin-bottom:18px}.panel-title{font-size:1.12rem;margin:0 0 14px}.fields{display:grid;gap:18px}.field{display:block;font-size:.96rem;font-weight:750}.hint{display:block;color:var(--muted);font-weight:400;font-size:.83rem;margin-top:2px}input,textarea.editable{width:100%;margin-top:8px;padding:13px 14px;outline:none;background:#fff;color:var(--ink);border:1.5px solid #bac6da;border-radius:11px;transition:border-color .16s,box-shadow .16s}input:focus,textarea.editable:focus{border-color:var(--blue);box-shadow:0 0 0 3px #345dd71b}textarea.editable{resize:vertical;min-height:100px}.examples{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.chip{font-size:.82rem;border:1px solid var(--line);border-radius:999px;background:#f7f9fd;color:#354968;padding:6px 12px}.chip:hover{background:var(--soft)}.step{margin-top:16px;padding:20px}.stephead{display:flex;gap:13px;align-items:flex-start}.num{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:11px;background:var(--soft);color:var(--blue);font-weight:850}.steptitle{margin:0;font-size:1.14rem}.stepdesc{margin:4px 0 0;font-size:.89rem;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button.primary{background:var(--blue);border:1px solid var(--blue);color:#fff;font-weight:750}button.primary:hover{background:var(--blue-dark)}button.secondary{background:white;border:1px solid var(--line);color:var(--ink);font-weight:650}button.action{border-radius:11px;padding:11px 16px;min-height:44px}button:focus-visible{outline:3px solid #91a6ff;outline-offset:2px}button:disabled{opacity:.48;cursor:not-allowed}.preview{margin-top:15px;background:#f9fbff;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.83rem;line-height:1.7;max-height:340px;overflow-y:auto;overflow-wrap:anywhere}.preview[hidden]{display:none}.note{padding:14px 16px;background:#f4f7ff;border-left:3px solid #819bf0;border-radius:8px;margin-top:14px;color:#465879;font-size:.9rem}.status{font-size:.85rem;font-weight:700;min-height:1.4em;margin-top:8px;color:var(--green)}footer{font-size:.79rem;color:var(--muted);text-align:center;margin-top:25px}.qr-area{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}.qr-area p{font-size:.86rem;color:var(--muted);margin:5px 0 12px}.qr-layout{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.qr-layout img{width:148px;height:148px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}.qr-layout img[hidden]{display:none}.small{font-size:.82rem;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(min-width:640px){main{padding:38px 22px 70px}.panel{padding:26px}.step{padding:24px}}@media print{body{background:#fff}main{width:100%;padding:0}.panel,.step{box-shadow:none}button,.actions,.examples,.preview,footer,.edit-instruction{display:none!important}.qr-area{page-break-inside:avoid}}
+<link rel="stylesheet" href="./styles.css"/>
 
-.view[hidden],#no-matches[hidden]{display:none!important}
-.home-hero{padding-top:clamp(20px,5vw,75px);text-align:center;margin-bottom:32px}
-.entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.entry{font:inherit;display:flex;flex-direction:column;text-align:left;gap:13px;padding:30px 26px;min-height:275px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 6px 22px #142c5b09;transition:transform .15s, border-color .15s,box-shadow .15s}
-.entry:hover{border-color:#9fb3ea;transform:translateY(-3px);box-shadow:0 10px 28px #142c5b16}.entry:focus-visible{outline:3px solid #91a6ff}
-.entry-icon{font-size:2.6rem}.entry-name{font-weight:850;font-size:1.45rem}.entry-desc{color:var(--muted);font-size:.95rem;flex:1}.entry-go{font-size:.93rem;color:var(--blue);font-weight:800}
-.back{font-size:.91rem;color:var(--blue);font-weight:750;border:0;background:transparent;padding:7px 0;margin-bottom:16px}
-.draw-panel{border-color:#c7d4f9;background:linear-gradient(120deg,#fff,#f5f7ff)}.draw-top{display:flex;gap:16px;align-items:center;justify-content:space-between}.draw-top .panel-title{margin-bottom:3px}.draw-top .small{margin:0}
-.draw-result{margin-top:18px;border:1px dashed #bdcbea;background:white;border-radius:14px;min-height:132px;padding:21px;display:flex;flex-direction:column;justify-content:center;gap:7px}.draw-context{font-size:.88rem;line-height:1.6;color:#4a5a74;background:#edf2fd;border-radius:10px;padding:9px 12px;margin:4px 0 7px}.draw-placeholder{color:var(--muted)}.draw-number{color:var(--blue);font-size:.84rem;font-weight:850}.draw-question{font-size:1.12rem;font-weight:680;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.list-head{display:flex;justify-content:space-between}.list-head .small{margin:-8px 0 15px}.search-label{font-size:.88rem;font-weight:700;color:#415573;display:block}.search-label input{font-weight:400;margin-top:6px}.question-list{counter-reset:none;padding:0;margin:20px 0 0;list-style:none;display:grid;gap:9px}.question-list li{border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:66px minmax(0,1fr);padding:13px 15px;gap:10px;align-items:start;background:#fff}.question-id{color:var(--blue);font-weight:850;font-variant-numeric:tabular-nums}.question-body{white-space:pre-wrap;overflow-wrap:anywhere}.question-list li.selected-question{border-color:#819bf0;background:#f3f6ff}
-@media(max-width:580px){.entry-grid{grid-template-columns:1fr}.entry{min-height:unset;padding:23px;gap:8px}.entry-icon{font-size:2rem}.entry-desc{margin-bottom:8px}.draw-top{align-items:stretch;flex-direction:column}.draw-top .action{width:100%}.question-list li{grid-template-columns:54px minmax(0,1fr);padding:12px;gap:6px}}
-@media print{#home-view,.back,.draw-top button,.search-label{display:none!important}}
-
-.pwa-tools{max-width:680px;margin:25px auto 0;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.pwa-tools-title{margin:0 0 7px;font-weight:800;font-size:1rem}.pwa-tools .small{margin:0 0 12px}.pwa-tools .actions{margin-top:8px}
-.pwa-tools button[hidden],#update-notice[hidden]{display:none!important}
-#pwa-install-status{margin:10px 0 0;min-height:0}
-#update-notice{position:fixed;z-index:50;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 30px));background:#17233a;color:white;padding:12px 15px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 7px 25px #142c5b40}
-#update-notice button{background:#fff;border:0;border-radius:8px;color:#17233a;padding:9px 12px;font-weight:750;white-space:nowrap}
-@media print{.pwa-tools,#update-notice{display:none!important}}
-
-.app-version{font-size:.75rem;color:var(--muted);text-align:center;margin:-54px 0 34px;padding:0 16px}
-@media print{.app-version{display:none!important}}
-</style>
 </head>
 <body>
 <main>
-<section id="home-view" class="view" aria-labelledby="home-title">
-  <header class="head home-hero"><div class="eyebrow">ENGLISH LEARNING · ACTIVITY HUB</div><h1 id="home-title">英文學習任務站</h1><p class="subtitle">今天想練習什麼？選擇一項任務開始。</p></header>
-  <div class="entry-grid">
-    <button class="entry" type="button" data-view="grammar"><span class="entry-icon">✏️</span><span class="entry-name">文法任務</span><span class="entry-desc">三步驟學文法、自己造句、挑戰練習題</span><span class="entry-go">開始文法練習 →</span></button>
-    <button class="entry" type="button" data-view="writing"><span class="entry-icon">📖</span><span class="entry-name">寫作任務</span><span class="entry-desc">瀏覽寫作題目，或抽一題來挑戰</span><span class="entry-go">選擇寫作題目 →</span></button>
-  </div>
-  <aside class="pwa-tools" aria-label="安裝應用程式">
-    <p class="pwa-tools-title">📱 加入手機主畫面</p>
-    <p class="small">安裝後可像 App 一樣開啟；首次連網載入完成後，文法與寫作內容也能離線使用。</p>
-    <div class="actions"><button type="button" class="action secondary" id="install-app" hidden>安裝英文任務站</button><button type="button" class="action secondary" id="install-help" aria-expanded="false">查看安裝方式</button></div>
-    <p class="small" id="install-instructions" hidden>iPhone／iPad：使用 Safari 開啟網站，點「分享」→「加入主畫面」。Android：使用 Chrome 開啟網站，點選選單中的「安裝應用程式」或「新增至主畫面」。電腦：可在 Chrome／Edge 網址列或選單中選擇安裝。</p>
-    <p class="small" id="pwa-install-status" role="status" aria-live="polite"></p>
-  </aside>
+<section aria-labelledby="home-title" class="view" id="home-view">
+<header class="head home-hero"><div class="eyebrow">ENGLISH LEARNING · ACTIVITY HUB</div><h1 id="home-title">英文學習任務站</h1><p class="subtitle">選擇今天指定的任務類別，查看規則與練習內容。</p></header>
+<div class="entry-grid five-grid">
+<button class="entry" data-view="speaking" type="button"><span aria-hidden="true" class="entry-icon">🎙️</span><span class="entry-name">口說</span><span class="entry-desc">六種任務選項，任選三個</span><span class="entry-go">查看任務指南 →</span></button>
+<button class="entry" data-view="listening" type="button"><span aria-hidden="true" class="entry-icon">🎧</span><span class="entry-name">聽力</span><span class="entry-desc">六種任務選項，任選三個</span><span class="entry-go">查看任務指南 →</span></button>
+<button class="entry" data-view="reading" type="button"><span aria-hidden="true" class="entry-icon">📚</span><span class="entry-name">閱讀</span><span class="entry-desc">八種任務選項，任選三個</span><span class="entry-go">查看任務指南 →</span></button>
+<button class="entry" data-view="writing" type="button"><span aria-hidden="true" class="entry-icon">📝</span><span class="entry-name">寫作</span><span class="entry-desc">三步驟寫作，並可瀏覽或抽選題目</span><span class="entry-go">查看題目＋任務指南 →</span></button>
+<button class="entry" data-view="grammar" type="button"><span aria-hidden="true" class="entry-icon">✏️</span><span class="entry-name">文法</span><span class="entry-desc">三步驟學習與 AI 提示詞工具</span><span class="entry-go">查看學習＋提示詞 →</span></button>
+</div>
+<details aria-label="加入手機主畫面" class="pwa-tools">
+<summary class="pwa-tools-summary"><span>📱 加入手機主畫面</span><span aria-hidden="true" class="pwa-plus">＋</span></summary>
+<div class="pwa-tools-content">
+<p class="small">安裝後可像 App 一樣開啟；首次連網載入完成後，五大任務指南與文法、寫作工具都能離線使用。</p>
+<div class="actions"><button class="action secondary" hidden="" id="install-app" type="button">安裝英文任務站</button><button aria-expanded="false" class="action secondary" id="install-help" type="button">查看安裝方式</button></div>
+<p class="small" hidden="" id="install-instructions">iPhone／iPad：使用 Safari 開啟網站，點「分享」→「加入主畫面」。Android：使用 Chrome 開啟網站，點選選單中的「安裝應用程式」或「新增至主畫面」。電腦：可在 Chrome／Edge 網址列或選單中選擇安裝。</p>
+<p aria-live="polite" class="small" id="pwa-install-status" role="status"></p>
+</div>
+</details>
 </section>
-<section id="grammar-view" class="view" hidden>
- <button type="button" class="back" data-view="home">← 返回任務選單</button>
-
+<section class="view" hidden="" id="speaking-view">
+<button class="back" data-view="home" type="button">← 返回五大任務選單</button>
+<header class="head"><div class="eyebrow">SPEAKING MISSIONS</div><h1>口說任務</h1><p class="subtitle">依照當天指定類別與規則完成，完成後記得填寫任務紀錄。</p></header>
+<section aria-label="口說任務指南" class="panel mission-panel"><div class="mission-heading"><h2>口說｜任務指南</h2><span class="mission-rule">任選三個｜每句 80 分以上</span></div><div class="mission-cards"><article class="mission-card"><span class="mission-number">1</span><p>選出 <span class="mission-emphasis">3</span> 句話到 <a href="https://youglish.com/" rel="noopener noreferrer" target="_blank">youglish.com</a> 搜尋關鍵字，找到例句後<span class="mission-emphasis">各</span>抄寫 <span class="mission-emphasis">1</span> 句，並練習朗讀。</p></article><article class="mission-card"><span class="mission-number">2</span><p>選出 <span class="mission-emphasis">3</span> 句話，到 <a href="https://getyarn.io/" rel="noopener noreferrer" target="_blank">getyarn.io</a> 搜尋關鍵字，找到例句後<span class="mission-emphasis">各</span>抄寫 <span class="mission-emphasis">1</span> 句，並練習朗讀。</p></article><article class="mission-card"><span class="mission-number">3</span><p>選出 <span class="mission-emphasis">1</span> 句話，使用 AI 生成一個簡短的對話，抄寫下來並和同學練習。（ABAB）<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">4</span><p>抄下 <span class="mission-emphasis">3</span> 句你覺得最困難的句子，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">5</span><p>重複測驗，挑戰每句話評分都達到 <span class="mission-emphasis">90</span> 以上，寫下最終成績。</p></article><article class="mission-card"><span class="mission-number">6</span><p>選出 <span class="mission-emphasis">5</span> 個困難的單字，使用 AI 拆解音節，並記錄下來，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article></div><p class="guide-footnote">AI 可以幫你出題、解釋、整理問題，但紀錄表上的答案要由你自己看懂後寫下來。</p></section>
+<footer>任務內容依據《英文自學任務指南 v1.2》</footer>
+</section>
+<section class="view" hidden="" id="listening-view">
+<button class="back" data-view="home" type="button">← 返回五大任務選單</button>
+<header class="head"><div class="eyebrow">LISTENING MISSIONS</div><h1>聽力任務</h1><p class="subtitle">依照當天指定類別與規則完成，完成後記得填寫任務紀錄。</p></header>
+<section aria-label="聽力任務指南" class="panel mission-panel"><div class="mission-heading"><h2>聽力｜任務指南</h2><span class="mission-rule">任選三個</span></div><div class="mission-cards"><article class="mission-card"><span class="mission-number">1</span><p>選出 <span class="mission-emphasis">3</span> 句話到 <a href="https://youglish.com/" rel="noopener noreferrer" target="_blank">youglish.com</a> 搜尋關鍵字，找到例句後<span class="mission-emphasis">各</span>抄寫 <span class="mission-emphasis">1</span> 句，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">2</span><p>選出 <span class="mission-emphasis">3</span> 句話，到 <a href="https://getyarn.io/" rel="noopener noreferrer" target="_blank">getyarn.io</a> 搜尋關鍵字，找到例句後<span class="mission-emphasis">各</span>抄寫 <span class="mission-emphasis">1</span> 句，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">3</span><p>選出 <span class="mission-emphasis">1</span> 句話，使用 AI 生成一個簡短的對話，抄寫下來並和同學練習。（ABAB）<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">4</span><p>選 <span class="mission-emphasis">3</span> 句英文，聽一句、跟讀一句，練習語氣、停頓和重音。最後抄下來念給老師聽。</p></article><article class="mission-card"><span class="mission-number">5</span><p>寫下 <span class="mission-emphasis">2</span> 個句子，使用 AI 標註句子的斷句，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">6</span><p>寫下 <span class="mission-emphasis">5</span> 個聽到的單字並查找搭配詞，每個單字至少 <span class="mission-emphasis">2</span> 項，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article></div><p class="guide-footnote">AI 可以幫你出題、解釋、整理問題，但紀錄表上的答案要由你自己看懂後寫下來。</p></section>
+<footer>任務內容依據《英文自學任務指南 v1.2》</footer>
+</section>
+<section class="view" hidden="" id="reading-view">
+<button class="back" data-view="home" type="button">← 返回五大任務選單</button>
+<header class="head"><div class="eyebrow">READING MISSIONS</div><h1>閱讀任務</h1><p class="subtitle">依照當天指定類別與規則完成，完成後記得填寫任務紀錄。</p></header>
+<section aria-label="閱讀任務指南" class="panel mission-panel"><div class="mission-heading"><h2>閱讀｜任務指南</h2><span class="mission-rule">任選三個｜單字、句子不得與其他任務重複</span></div><div class="mission-cards"><article class="mission-card"><span class="mission-number">1</span><p>寫下 <span class="mission-emphasis">3</span> 個你不懂的英文單字或片語並練習造句，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">2</span><p>寫下 <span class="mission-emphasis">3</span> 個你學過的英文單字或片語並練習造句，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">3</span><p>選出 <span class="mission-emphasis">5</span> 個單字，每個單字至少查找 <span class="mission-emphasis">3</span> 個常見搭配詞，並附上<span class="mission-emphasis">各</span>搭配詞組的中文翻譯，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">4</span><p>選出 <span class="mission-emphasis">3</span> 個單字，每個單字<span class="mission-emphasis">各</span>查找 <span class="mission-emphasis">1</span> 個常見搭配詞，再使用該搭配詞組造句，並附上翻譯，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">5</span><p>抄下 <span class="mission-emphasis">3</span> 句你覺得重要的英文句子，並翻成中文，<span class="mission-emphasis">練習後</span>念給老師聽。</p></article><article class="mission-card"><span class="mission-number">6</span><p>與 AI 討論文章主題，寫下 <span class="mission-emphasis">2</span> 項相關或延伸的新知識。</p></article><article class="mission-card"><span class="mission-number">7</span><p>用中文寫出這篇文章／故事的大意（至少 <span class="mission-emphasis">50</span> 字）。</p></article><article class="mission-card"><span class="mission-number">8</span><p>畫出文章中角色的心智圖或時間軸。（僅適用故事類）</p></article></div><p class="guide-footnote">AI 可以幫你出題、解釋、整理問題，但紀錄表上的答案要由你自己看懂後寫下來。</p></section>
+<footer>任務內容依據《英文自學任務指南 v1.2》</footer>
+</section>
+<section class="view" hidden="" id="grammar-view">
+<button class="back" data-view="home" type="button">← 返回五大任務選單</button>
 <header class="head">
- <div class="eyebrow">ENGLISH GRAMMAR · AI LEARNING</div>
- <h1>文法學習三步驟</h1>
- <p class="subtitle">填入這次的學習內容，產生專屬提示詞，複製後貼到你使用的 AI 對話工具。</p>
+<div class="eyebrow">ENGLISH GRAMMAR · AI LEARNING</div>
+<h1>文法學習三步驟</h1>
+<p class="subtitle">填入這次的學習內容，產生專屬提示詞，複製後貼到你使用的 AI 對話工具。</p>
 </header>
-<section class="panel" aria-labelledby="settings-title">
- <h2 class="panel-title" id="settings-title">先填寫今天的文法內容</h2>
- <div class="fields">
-  <label class="field" for="topic">主題 <span class="hint">例如：數字、食物、日常作息</span><input id="topic" type="text" placeholder="請輸入主題" autocomplete="off" maxlength="180"></label>
-  <label class="field" for="structure">語言結構 <span class="hint">輸入這次要練習的句型與文法規則，可以用逗號分隔。</span><textarea id="structure" class="editable" placeholder="例如：以 have 為主要動詞的直述句、yes/no 問句、簡答句、助動詞 do/don't、不定冠詞 an" maxlength="1600"></textarea></label>
- </div>
- <div class="examples"><button class="chip" data-example="numbers" type="button">套用示範：數字＋have</button><button class="chip" data-example="routine" type="button">套用示範：日常作息</button><button class="chip" data-example="food" type="button">套用示範：食物</button></div>
- <p class="small">內容會保留在這台裝置的瀏覽器中。不要輸入姓名或其他個人資料。</p>
+<section aria-labelledby="settings-title" class="panel grammar-settings">
+<div class="mission-heading"><h2 id="settings-title">文法｜三步驟任務</h2><span class="mission-rule">依序完成</span></div>
+<p class="small">先填一次今天的主題及語言結構，第一步和第三步會自動使用相同的內容。</p>
+<div class="fields">
+<label class="field" for="topic">主題 <span class="hint">例如：數字、食物、日常作息</span><input autocomplete="off" id="topic" maxlength="180" placeholder="請輸入主題" type="text"/></label>
+<label class="field" for="structure">語言結構 <span class="hint">輸入這次要學習的句型與文法規則，可以用逗號分隔。</span><textarea class="editable" id="structure" maxlength="1600" placeholder="例如：以 have 為主要動詞的直述句、yes/no 問句、簡答句、助動詞 do/don't、不定冠詞 an"></textarea></label>
+</div>
+<div class="examples"><button class="chip" data-example="numbers" type="button">套用示範：數字＋have</button><button class="chip" data-example="routine" type="button">套用示範：日常作息</button><button class="chip" data-example="food" type="button">套用示範：食物</button></div>
+<p class="small">填寫內容只會保留在這台裝置的瀏覽器。請勿輸入個人資料。</p>
 </section>
-<section class="step" aria-labelledby="step1title">
- <div class="stephead"><div class="num">1</div><div><h2 class="steptitle" id="step1title">跟 AI 學習文法</h2><p class="stepdesc">一次學一個觀念，練習後再繼續。</p></div></div>
- <div class="actions"><button class="action primary" id="copy1" type="button">複製第一步提示詞</button><button class="action secondary" id="show1" type="button" aria-expanded="false">預覽內容</button></div>
- <div class="status" id="status1" role="status" aria-live="polite"></div><div class="preview" id="preview1" hidden></div>
+<section aria-labelledby="step1title" class="step">
+<div class="stephead"><div class="num">1</div><div><h2 class="steptitle" id="step1title">理解文法｜AI 互動學習＋做筆記</h2><p class="stepdesc">一次學一個觀念，完成小練習後再繼續。最後整理今天的重點。</p></div></div>
+<p class="step-task">📝 <strong>任務紀錄：</strong>寫下至少 <strong>2 個文法重點</strong>，每個重點搭配 <strong>1 個英文例句</strong>。</p>
+<div class="actions"><button class="action primary" id="copy1" type="button">複製 AI 學習提示詞</button><button aria-expanded="false" class="action secondary" id="show1" type="button">預覽提示詞</button></div>
+<div aria-live="polite" class="status" id="status1" role="status"></div><div class="preview" hidden="" id="preview1"></div>
 </section>
-<section class="step" aria-labelledby="step2title">
- <div class="stephead"><div class="num">2</div><div><h2 class="steptitle" id="step2title">自己造句</h2><p class="stepdesc">用今天學到的文法自己造句，寫在學習單或筆記本上。這一步不需要提示詞。</p></div></div>
- <div class="note">可以先參考學過的句型，再換成自己的例子。記得檢查句子的主詞、動詞與單字順序。</div>
+<section aria-labelledby="step2title" class="step">
+<div class="stephead"><div class="num">2</div><div><h2 class="steptitle" id="step2title">應用文法｜完成指定 Quiz</h2><p class="stepdesc">完成老師指定的 Quiz，目標達到 <strong>80%</strong> 或以上。</p></div></div>
+<p class="step-task">📝 <strong>任務紀錄：</strong>記錄分數，寫下 <strong>1 題錯題</strong>，訂正並解釋正確／錯誤答案。<strong>如果全對</strong>，就用今天的文法自行造 <strong>3 個句子</strong>。</p>
+<div class="note">Quiz 由老師指定；這一步不需要 AI 提示詞。若低於 80%，請先複習並再次挑戰。</div>
 </section>
-<section class="step" aria-labelledby="step3title">
- <div class="stephead"><div class="num">3</div><div><h2 class="steptitle" id="step3title">挑戰 10 題文法練習</h2><p class="stepdesc">分兩回合完成，每回合 5 題，AI 會在作答後批改。</p></div></div>
- <div class="actions"><button class="action primary" id="copy3" type="button">複製第三步提示詞</button><button class="action secondary" id="show3" type="button" aria-expanded="false">預覽內容</button></div>
- <div class="status" id="status3" role="status" aria-live="polite"></div><div class="preview" id="preview3" hidden></div>
- <div class="note">如果要讓 AI 延續第一步的學習紀錄，請把第三步提示詞貼在<strong>同一個對話</strong>中；開新對話也能使用，因為提示詞包含你填寫的主題與語言結構。</div>
+<section aria-labelledby="step3title" class="step">
+<div class="stephead"><div class="num">3</div><div><h2 class="steptitle" id="step3title">挑戰文法｜AI 10 題綜合練習</h2><p class="stepdesc">共 10 題，分成兩回合，每回合 5 題；AI 會在作答後批改。</p></div></div>
+<p class="step-task">📝 <strong>任務紀錄：</strong>完成 10 題後，抄下最有挑戰的 <strong>2 題</strong>，並用自己的話解釋正確答案。</p>
+<div class="actions"><button class="action primary" id="copy3" type="button">複製 10 題練習提示詞</button><button aria-expanded="false" class="action secondary" id="show3" type="button">預覽提示詞</button></div>
+<div aria-live="polite" class="status" id="status3" role="status"></div><div class="preview" hidden="" id="preview3"></div>
+<div class="note">建議將第三步提示詞貼到第一步的<strong>同一個 AI 對話</strong>；如果開新對話，也會帶入你填寫的主題和語言結構。</div>
 </section>
-<section class="panel qr-area" aria-labelledby="share-title">
- <h2 class="panel-title" id="share-title">教師分享用：網站 QR Code</h2>
- <p>將本頁上傳到公開網址後，使用該網址建立 QR Code。學生掃描後即可開啟網站。QR Code 只包含網址，不會分享學生在欄位中填寫的內容。</p>
- <div class="qr-layout"><img id="qr" alt="網站的 QR Code" hidden><div><button class="action secondary" type="button" id="qrbtn">產生這個網站的 QR Code</button><p id="qrmsg" class="small" aria-live="polite">需先把網站放上網路；在本機開啟 HTML 時無法產生公開連結。</p></div></div>
+<p class="guide-footnote">AI 可以幫你解釋和出題，但任務紀錄必須由你自己理解後書寫。</p>
+<footer>英文學習任務站 · 可在手機、平板與電腦使用</footer>
 </section>
-<footer>文法學習三步驟 · 可在手機、平板與電腦使用</footer>
+<section class="view" hidden="" id="writing-view">
+<button class="back" data-view="home" type="button">← 返回五大任務選單</button>
+<header class="head"><div class="eyebrow">WRITING MISSIONS</div><h1>寫作任務</h1><p class="subtitle">可以自己選題，也可以讓抽籤幫你決定今天要寫什麼。</p></header>
+<section aria-label="寫作任務指南" class="panel mission-panel"><div class="mission-heading"><h2>寫作｜任務指南</h2><span class="mission-rule">三步驟依序完成</span></div><div class="mission-cards"><article class="mission-card"><span class="mission-number">1</span><div><h3>腦力激盪</h3><p>寫下 <span class="mission-emphasis">6–10</span> 個跟主題相關的想法，可以是單字、片語或句子。此階段可以用中文。使用<span class="mission-emphasis">英漢雙語辭典</span>或翻譯工具，把每個概念翻譯成英文。</p></div></article><article class="mission-card"><span class="mission-number">2</span><div><h3>寫初稿</h3><p>不可能一開始就寫出曠世巨作，儘量用句子表達你的想法，再一步步修改。至少要有 <span class="mission-emphasis">6</span> 句。請將初稿寫在任務 <span class="mission-emphasis">2</span> 的欄位。</p></div></article><article class="mission-card"><span class="mission-number">3</span><div><h3>AI 檢查</h3><p>到寫作專區的 <a href="https://writeright-600430923229.asia-east1.run.app" rel="noopener noreferrer" target="_blank">AI 英文寫作檢查助手</a>，貼上你的文章。查看文法檢查、內容建議與結構分析，抄下 <span class="mission-emphasis">2</span> 點修改建議。最後將<span class="mission-emphasis">完整</span>修改後的文章寫下來。</p></div></article></div><p class="guide-footnote">AI 可以幫你出題、解釋、整理問題，但紀錄表上的答案要由你自己看懂後寫下來。</p></section>
+<div class="guide-tool-intro"><h2>寫作題庫與抽籤</h2></div>
+<section aria-labelledby="draw-title" class="panel draw-panel">
+<div class="draw-top"><div><h2 class="panel-title" id="draw-title">🎲 隨機抽一題</h2><p class="small">不喜歡這題？按「再抽一次」就能換題。題組小題會自動補上必要的情境。</p></div><button class="action primary" id="draw-btn" type="button">抽一題</button></div>
+<div aria-atomic="true" aria-live="polite" class="draw-result" id="draw-result"><span class="draw-placeholder">按下「抽一題」，看看今天的寫作挑戰！</span></div>
 </section>
-<section id="writing-view" class="view" hidden>
- <button type="button" class="back" data-view="home">← 返回任務選單</button>
- <header class="head"><div class="eyebrow">WRITING MISSIONS</div><h1>寫作任務</h1><p class="subtitle">可以自己選題，也可以讓抽籤幫你決定今天要寫什麼。</p></header>
- <section class="panel draw-panel" aria-labelledby="draw-title">
- <div class="draw-top"><div><h2 class="panel-title" id="draw-title">🎲 隨機抽一題</h2><p class="small">不喜歡這題？按「再抽一次」就能換題。題組小題會自動補上必要的情境。</p></div><button type="button" class="action primary" id="draw-btn">抽一題</button></div>
- <div class="draw-result" id="draw-result" aria-live="polite" aria-atomic="true"><span class="draw-placeholder">按下「抽一題」，看看今天的寫作挑戰！</span></div>
- </section>
- <section class="panel" aria-labelledby="writing-list-title"><div class="list-head"><div><h2 class="panel-title" id="writing-list-title">全部寫作題目</h2><p class="small" id="question-count"></p></div></div>
- <label class="search-label" for="writing-search">搜尋題號或關鍵字<input type="search" id="writing-search" placeholder="例如：7-1、明信片、朋友" autocomplete="off"></label>
- <ol class="question-list" id="writing-list"></ol>
- <p id="no-matches" class="small" hidden>找不到符合的題目，請換個關鍵字。</p>
- </section>
- <footer>題目依照提供的《712件可寫的事》第 4–100 頁整理，保留原題號。</footer>
+<section aria-labelledby="writing-list-title" class="panel"><div class="list-head"><div><h2 class="panel-title" id="writing-list-title">全部寫作題目</h2><p class="small" id="question-count"></p></div></div>
+<label class="search-label" for="writing-search">搜尋題號或關鍵字<input autocomplete="off" id="writing-search" placeholder="例如：7-1、明信片、朋友" type="search"/></label>
+<ol class="question-list" id="writing-list"></ol>
+<p class="small" hidden="" id="no-matches">找不到符合的題目，請換個關鍵字。</p>
+</section>
+<footer>題目依照提供的《712件可寫的事》第 4–100 頁整理，保留原題號。</footer>
 </section>
 </main>
-<div class="app-version" aria-label="網站版本">英文學習任務站 · v1.4.0</div>
-<div id="update-notice" hidden role="status"><span>網站有新版本，可以更新。</span><button type="button" id="update-now">立即更新</button></div>
+<div aria-label="網站版本" class="app-version">英文學習任務站 · v1.5.6</div>
+<div hidden="" id="update-notice" role="status"><span>網站有新版本，可以更新。</span><button id="update-now" type="button">立即更新</button></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -122,37 +122,21 @@ const topic=$('topic'),structure=$('structure');
 try{topic.value=localStorage.getItem('grammar-topic')||'';structure.value=localStorage.getItem('grammar-structure')||'';}catch(e){}
 function values(){return{t:topic.value.trim(),s:structure.value.trim()}}
 function valid(){const {t,s}=values();if(!t||!s){(!t?topic:structure).focus();return false}return true}
-function p1(){const {t,s}=values();return `你現在是一位親切、有耐心的英文文法老師，正在指導台灣國中小程度（CEFR A1–A2）的學生。
-
-請根據我提供的【主題】與【語言結構】，帶我進行「一問一答」的互動文法學習，幫我為接下來的課堂測驗做準備：
+function p1(){const {t,s}=values();return `你是一位親切、有耐心的英文文法老師，正在指導台灣國中小程度（CEFR A1–A2）的學生。請用繁體中文和我進行一問一答的文法學習，讓我能自己理解並整理筆記。
 
 【主題】：${t}
-
 【語言結構】：${s}
 
-請嚴格遵守以下教學規則，並用繁體中文解說：
-
-1. 一次只教一個觀念，不要一次講完：
-   請將【語言結構】整理成 3～4 個循序漸進的小步驟；若文法項目較多，可合理合併相關概念，但不能遺漏指定的語言結構。每次只教一個重點句型。等我練習並答對後，再進入下一個步驟。
-
-2. 教學四部曲（前段學習階段請依照這個順序，此階段「不要」出句子重組題）：
-   - 【超白話講解】：用 2～3 句最簡單的話解釋規則，並用「公式」呈現（例如：主詞 + have + 數字 + 名詞；實際公式依本次語言結構調整）。
-   - 【主題例句】：給 2 句結合本次【主題】的簡短英文例句，並附上中文翻譯。
-   - 【小試身手】：出 1 題簡單的翻譯題或填空題讓我練習（先不要給答案，等我回答）。
-   - 【溫柔回饋】：我回答後，先指出我答對的地方；如果有錯，用簡單好懂的方式提示原因，讓我再試一次或給我看正確答案。不要把錯誤答案稱作正確。
-
-3. 嚴格控制難度：
-   所有例句、語塊和題目只能使用簡單、常見的基礎單字（A1–A2 程度），避免生難字或複雜長句。例句須符合本次指定的【主題】與【語言結構】。
-
-4. 最後的「5 題多元綜合小測驗」與「今日重點整理」：
-   - 當所有【語言結構】都練習完畢後，請出 5 題綜合小測驗（先不要給答案，等我全部回答後再一起批改與講解）。這 5 題必須包含以下 4 種題型：
-     * 第 1～2 題（語塊句子重組）：每題給 1 句中文提示，並把英文句子拆成 4～6 個打亂順序的語塊，語塊之間用 / 隔開（例如：have / I / ten apples / .；實際內容依本次主題調整）。答案不可直接照正確順序排列。
-     * 第 3 題（文法選擇題）：出 1 題 A / B / C 三選一的單選題，考今天學到的關鍵文法細節。
-     * 第 4 題（火眼金睛改錯題）：給 1 句故意寫錯一個小地方的英文句子，請我找出錯誤並寫出正確句子。
-     * 第 5 題（情境問答／造句題）：根據今天的主題出 1 句英文問句，請我用今天學到的簡答句或完整句子回答。
-   - 等我完成 5 題綜合小測驗並核對完答案後，請列出【今日學習重點總整理】：今天學到的每一個文法重點都搭配 1 個符合主題的簡單英文例句與中文翻譯，方便抄在筆記本上複習。
-
-現在，請先從第一個語言結構開始教學，並出第一題讓我練習！`}
+請嚴格遵守以下流程：
+1. 將指定的語言結構分成 3～4 個循序漸進的小重點。如果項目多，可以合理分組，但不能漏掉指定內容。一次只講解一個重點，等我回答練習並理解後才能繼續。不要一次給完全部教材。
+2. 每個重點依序進行：
+   ①【超白話講解】用 2～3 句簡單中文說明，搭配簡明的句型公式。
+   ②【主題例句】給 2 句符合本次主題、A1–A2 程度的短英文句子，附中文翻譯。
+   ③【小試身手】只出 1 題填空或中翻英練習，先不要給答案。不要在這個階段出句子重組題。
+   ④【溫柔回饋】等我作答後，指出答對的部分；答錯時用簡單方式提示，讓我再試，必要時才公布正確答案。請確實判斷對錯，不要把錯誤答案稱為正確。
+3. 例句與練習都應符合指定主題和語言結構，優先使用常見簡單單字、自然句子，不要故意增加困難度。
+4. 全部重點學完後，直接給【今日文法重點整理】：逐點條列每個文法規則、簡短公式，以及 1 個符合主題的簡單英文例句與中文翻譯。最後提醒我從中選出至少 2 個重點，每個搭配 1 個英文例句，親自寫入任務紀錄表。
+現在請只開始第一個文法重點，並出第一題讓我回答。`}
 function p3(){const {t,s}=values();return `太棒了！我已經完成剛才的文法學習了。現在請你繼續扮演親切、有耐心的英文文法老師，根據我們剛剛學的【主題】與【語言結構】（如果這是新對話，請依據下方內容），為台灣國中小程度（CEFR A1–A2）的我出 10 題多元文法練習題，讓我做進階練習：
 
 【主題】：${t}
@@ -180,17 +164,28 @@ function p3(){const {t,s}=values();return `太棒了！我已經完成剛才的�
 4. 全部完成後的總結：
    - 當第 6～10 題也批改講解完畢後，請統計這次 10 題的答對題數（以我第一次正式作答為準），給予鼓勵，並用 1～2 句話提醒我做這次練習題時最需要注意的一個文法細節。
 
+5. 完成 10 題後，請根據我的錯題或作答時的困難，建議 2 題最值得記錄的題目，並給予簡單的文法提示。請提醒我先自己選擇、抄寫並用自己的話解釋正確答案，不要替我完成任務紀錄。
+
 現在，請先出第 1～5 題讓我練習！`}
 function refresh(){for(const [n,func] of [[1,p1],[3,p3]]){if(!$('preview'+n).hidden)$('preview'+n).textContent=func();$('status'+n).textContent=''}try{localStorage.setItem('grammar-topic',topic.value);localStorage.setItem('grammar-structure',structure.value)}catch(e){}}
 topic.addEventListener('input',refresh);structure.addEventListener('input',refresh);
 for(const el of document.querySelectorAll('[data-example]'))el.addEventListener('click',()=>{const [t,s]=examples[el.dataset.example];topic.value=t;structure.value=s;refresh();});
 async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true}catch(e){}}const field=document.createElement('textarea');field.value=text;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}field.remove();return ok}
 for(const [n,func] of [[1,p1],[3,p3]]){ $('copy'+n).addEventListener('click',async()=>{if(!valid()){$('status'+n).textContent='請先填寫主題和語言結構。';return}const ok=await copyText(func());$('status'+n).textContent=ok?'已複製！請貼到 AI 對話中。':'無法自動複製，請點「預覽內容」後手動選取複製。'});$('show'+n).addEventListener('click',()=>{const panel=$('preview'+n),btn=$('show'+n);panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));btn.textContent=panel.hidden?'預覽內容':'收起預覽';if(!panel.hidden)panel.textContent=func()})}
-$('qrbtn').addEventListener('click',()=>{if(location.protocol==='file:'){$('qrmsg').textContent='目前是本機檔案。請先上傳至 GitHub Pages 或其他網站空間，然後從公開網址開啟本頁。';return}const u=location.origin+location.pathname;const img=$('qr');img.src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data='+encodeURIComponent(u);img.hidden=false;img.onerror=()=>{$('qrmsg').textContent='QR Code 服務暫時無法使用。可將網址貼到其他 QR Code 產生器。'};$('qrmsg').textContent='QR Code 對應：'+u+'（需要連網才能顯示圖片）'});
-
 const writingQuestions=[{"number":"1","title":"寫一篇「昨日」星座運勢。"},{"number":"2","title":"你的伴侶非常討厭你擁有的某樣東西。他打算上蝦皮網站把它賣了，他會怎麼介紹這樣產品？"},{"number":"3","title":"你在週末拜訪了某人，結果爛事不斷。寫一封感謝信給他。"},{"number":"4","title":"時值冬季，你剛搬到美國北達科他州，到處冰天雪地。寫一張會讓加州人羨慕的明信片。"},{"number":"5","title":"想像自己正在用 Google 地圖為一間當紅的餐廳寫一則評論。在第四段承認自己未曾在那間餐廳用過餐，並試著說服讀者，為何你誤導人的意見依然比其他人的評論更有價值。"},{"number":"6","title":"一位在國安局工作的朋友來電，說能讓你監聽世界上任何一通電話，限時一小時。你接受了她的提議。你會監聽哪兩個人的對話？寫下他們說了什麼。"},{"number":"7-1","title":"你是一名教練，剛把一個十一歲的女孩踢出校隊。寫一封 e-mail 給她的家長，說明緣由。"},{"number":"7-2","title":"你現在是校長。寫一封 e-mail 給那位把女孩踢出校隊的教練，說明他為何被開除了。"},{"number":"8-1","title":"簡潔有力地說明，為何世界和平比室內給排水系統重要。"},{"number":"8-2","title":"同樣簡潔有力地說明，為何室內給排水系統比世界和平重要。"},{"number":"9","title":"以美國作家暨詩人希薇亞．普拉斯（Sylvia Plath）的口吻，寫一首關於抗憂鬱藥物的詩。"},{"number":"10","title":"描寫一樣「日出時為是，正午則為非」的事物。"},{"number":"11","title":"寫一封勒索信。"},{"number":"12","title":"有人竟然要發行一本以你為主題的雜誌。寫一封信給雜誌的編輯。"},{"number":"13","title":"明信片來自遙遠的國家。郵票上的戳記卻是當地郵局的。"},{"number":"14","title":"美國導演暨喜劇演員梅爾．布魯克斯（Mel Brooks）在電影《帝國時代》（History of the World, Part I）中惡搞說，十誡本來有十五條。假設布魯克斯是對的，第十一到十五條誡命為何？"},{"number":"15","title":"玩摺紙玩具「東南西北」的結果，揭露了什麼？"},{"number":"16","title":"你的父母即將慶祝結婚五十週年。寫封粉絲信給一位名廚，請他教你做一道菜給父母吃。"},{"number":"17","title":"和自己玩真心話大冒險。你最不敢說的真心話是什麼？你最不敢做的大冒險是什麼？"},{"number":"18","title":"某間公司即將推出一款全新洗髮精，目標客群為年輕男性。請將經典台詞「搓出泡沫，沖水，重複」，改寫成符合年輕男性使用習慣的說明。"},{"number":"19","title":"列出十扇你最喜歡的門。那些門分別通往何處？"},{"number":"20","title":"為什麼神力女超人決定把頭髮剪短？"},{"number":"21","title":"一部小女孩唱歌的影片在上傳網路多年後爆紅。眾多演藝經紀人試圖打電話聯繫她的父母，但女孩早已離家出走。這對父母該如何向來電者說明？"},{"number":"22","title":"發明一杯全世界最貴的雞尾酒，寫下酒譜並為其命名。"},{"number":"23","title":"貓兒撿了什麼動物回來？"},{"number":"24","title":"你是一名巨人。你今天的行事曆上有哪些待辦事項？"},{"number":"25","title":"列出五條你家附近的街道。用這些街名創造五個角色。"},{"number":"26","title":"用五十二則推特推文（每則不超過一百四十字）描述你人生中的某一年。"},{"number":"27","title":"從二十五歲男人的觀點，寫一封 e-mail 向父親要錢。"},{"number":"28","title":"從六十五歲男人的觀點，寫一封 e-mail 向兒子要錢。"},{"number":"29","title":"為了替兒子報名新的幼兒園，你必須寫信給校方。在不明說的情況下，解釋為何前一所幼兒園請你為兒子找新學校。"},{"number":"30","title":"替準備申請碩士班的學生寫推薦信，但其實你覺得他不該被錄取。"},{"number":"31","title":"用一個段落，描述膚淺的人要如何藉由閱讀、觀影、飲食，以及結交其他真誠的人，為自己創造真誠的氣質。"},{"number":"32","title":"列舉你這一週聽到的所有藉口，包括報紙、收音機、電視上，以及其他人的對話中出現的藉口。"},{"number":"33","title":"有件事你已經七天不敢告訴你最好的朋友了。描寫一個真相終於大白的場景。"},{"number":"34","title":"打開的窗戶邊、車內、工廠附近——觀察這三處的空氣有何特質。以酒評家的口吻為三處的空氣各寫一個段落。"},{"number":"35","title":"你大學時期的某位朋友現在是著名的職業高爾夫球手。他在一場大型賽事中違反了規則，卻沒被任何人發現。當天晚上，他打了通電話給你。寫下你們的對話。"},{"number":"36","title":"你突然發現自己忘了帶一樣今天要用到的東西。那樣東西是什麼？"},{"number":"37","title":"一封填錯收件人的 e-mail。"},{"number":"38","title":"你是一名私家偵探，一位母親僱用你跟蹤她的女兒。在你發現的事情當中，你決定不向雇主回報哪一件？"},{"number":"39","title":"回想你非常不喜歡的食物或一道菜。花點時間思考你討厭這道菜的哪些地方。接著，從超級喜歡這種食物的人的角度來描寫它，愈詳細愈好。"},{"number":"40","title":"寫下五個你忌妒的人的名字。"},{"number":"41","title":"一位六年級班導在帶班的一學年間，總共攔截數十張學生傳遞的紙條。在結業式當天，老師決定來讀一讀這些收在抽屜裡的紙條。學生們都寫了些什麼？"},{"number":"42","title":"發明一款袋裝麵包或糕點。列出它的成分，其中四分之三必須是固化劑、衍生物等食品添加劑。自行為這些化學物質取名，看起來愈奇怪愈好。"},{"number":"43","title":"女子從房子裡（不是她家）衝了出來，奔向她的車子。車子雨刷下方夾了一張手寫的紙條。上面寫了什麼？"},{"number":"44","title":"你的工作是為家飾寢具公司撰寫 DM 文案。分別替兩款床單編寫五十字以內的商品描述。一款的售價是兩千塊，另一款是四千塊。"},{"number":"45","title":"你的手機跳出一則通知。朋友傳簡訊給你，請你晚上十點到酒吧跟她碰面。手機的自動修正功能改動了她訊息裡的某些字。請寫出這封簡訊。"},{"number":"46","title":"列舉你大學時期的冰箱裡存放了哪些東西。"},{"number":"47","title":"寫一張應該貼在你辦公室廁所的公告。"},{"number":"48","title":"你的寵物有一事相求。"},{"number":"49","title":"你打了通電話給某個客服專線，卻愈發挫折。用一頁的篇幅，寫下你跟客服人員的對話。內容愈誇張愈好。"},{"number":"50","title":"一位校長的個人待辦事項。"},{"number":"51","title":"一位禮儀師的個人待辦事項。"},{"number":"52","title":"一位億萬富翁的財務管理人的個人待辦事項。"},{"number":"53","title":"你造訪刊登國家機密的網站。接著，你的筆電跳出以下錯誤訊息——"},{"number":"54","title":"你筆下角色失蹤許久的丈夫再次現身。當晚，你的角色在睡前說出以下禱詞——"},{"number":"55","title":"想一個全新的樂團名稱。"},{"number":"56","title":"為一款新的兒童玩具命名。"},{"number":"57","title":"為一部全新影集命名。"},{"number":"58-1","title":"你撰寫了一本早餐食譜。目次裡有哪些條目？"},{"number":"58-2","title":"列出食譜書中最關鍵的三種材料，並加以說明。"},{"number":"59","title":"到家後，你對新寵物說的第一句話是什麼？"},{"number":"60","title":"我度假時吃過最棒的一餐。"},{"number":"61","title":"寫一封簡訊給素未謀面的某人。描述自己的長相，好讓他在人群中認出你。"},{"number":"62","title":"你會在身上刺什麼話，留給未來的自己？"},{"number":"63","title":"一直以來，你都懷疑摯友是情報局特工。你的小孩在海外遇到了危險，你需要幫助。"},{"number":"64","title":"你的貓（或狗）有自己的推特帳號。牠的前三則推文內容是什麼？"},{"number":"65","title":"你第一次和人親熱時，腦中在想什麼？"},{"number":"66","title":"列出你兒時最愛玩的遊戲，如紅綠燈、鬼抓人、躲貓貓。描寫大人玩那種遊戲的場景。"},{"number":"67","title":"把你的住處描寫成極具潛力的度假勝地。"},{"number":"68","title":"解釋撲克牌的某個花色（紅心、黑桃、梅花或方塊）是怎麼來的。請自行杜撰。"},{"number":"69","title":"你站在客廳裡，手握著槍。一名失去生命跡象的男人倒在地上。發生了什麼事？"},{"number":"70","title":"這是你第一次看到雪。你為什麼哭了？"},{"number":"71","title":"有些人覺得＿＿＿＿很丟臉，但我不這麼認為，因為＿＿＿＿。"},{"number":"72","title":"寫下你試圖恢復一項家族傳統、最後卻失敗的經驗。"},{"number":"73","title":"如果馬桶會祈禱，它會為了什麼而祈禱？"},{"number":"74","title":"想像你一年級班導的私人生活，寫一個段落。"},{"number":"75","title":"「嘰哩咕嚕飯」這道菜，要如何製作？"},{"number":"76","title":"用以下句子作為開頭寫一篇故事：「我又寄了一封信給薇奧萊特．芬納蘭的兒子。」"},{"number":"77","title":"你在哪一刻發現自己不愛他了？"},{"number":"78","title":"人類即將和新發現的外星族群首次溝通，寫下兩句描述地球和人類的話，傳送給他們。"},{"number":"79","title":"回想一件祖父或祖母教你做的事，像是睡前梳頭、煮肉燥、釣魚或駕駛帆船。寫一封信給你的孫子，將同樣的技能傳授給他。"},{"number":"80-1","title":"你決定要詐死。你會採取何種方法？"},{"number":"80-2","title":"現在大家相信你已經死了。寫下你將如何以新的身分過新生活。"},{"number":"81","title":"住在你隔壁的三個女人總是讓你想起莎士比亞（William Shakespeare）的悲劇《馬克白》（Macbeth）中的三個巫婆，為什麼？"},{"number":"82","title":"用不到一百字，描寫一種倫理困境。"},{"number":"83","title":"你妹妹剛向父母出櫃，他們的反應讓她相當沮喪。你會說什麼來安撫她？"},{"number":"84","title":"完成以下電報的內容：「親愛的妻子 STOP 海上波濤洶湧 STOP……」"},{"number":"85","title":"今天是你在世的最後一天。你的健康狀況良好。你會如何度過這天？"},{"number":"86","title":"撰寫一篇你當年沒能寫出的大學入學申請自傳。誠實寫出你在十七、十八歲時真正重視的事物。"},{"number":"87","title":"在不描述身體疼痛的情況下，寫出被揍的感覺。"},{"number":"88","title":"希臘神話中有九位繆思女神，分別司掌史詩、情詩、音樂、演說、舞蹈、悲劇、喜劇、歷史和天文。請問不為人知的第十到第十八位繆思女神，掌管的是什麼？"},{"number":"89","title":"你走在墓園裡，發現一塊刻了與你同名同姓的墓碑，但墓碑的主人已經往生百年以上。這個人是誰？"},{"number":"90","title":"寫一封信給多年不曾聯絡的某人，告訴他自從上次見面後，你生活中優先考量的事有哪些改變。"},{"number":"91","title":"想像某個你討厭的人，描寫他失去愛犬的場景。"},{"number":"92","title":"你的主管是你敬重的職場導師。有一天，他要你幫忙隱瞞一則醜聞。醜聞的內容是什麼？你會如何反應？"},{"number":"93","title":"對鈕釦著迷的盲人。"},{"number":"94","title":"有人受到你的啟發，發明了一款調酒。這杯飲料叫什麼？裡面有哪些成分？"},{"number":"95","title":"你和父親相像的幾個地方。"},{"number":"96","title":"寫下你和手足互相忌妒的場景。"},{"number":"97","title":"你認識的人當中，最不好笑的是誰？以他的口吻來寫一則笑話。"},{"number":"98","title":"一名身著紅色禮服的女子走進大海。"},{"number":"99","title":"列出你媽講電話時最常聊的話題。"},{"number":"100","title":"列出你爸講電話時最常聊的話題。"},{"number":"101","title":"你在一架從台北飛往澎湖的班機上。你把手伸進前方座椅口袋，摸到一張手寫的紙條。上面寫了什麼？"},{"number":"102","title":"撰寫一段對話——一人求婚，另一人拒絕。"},{"number":"103","title":"回想你聽過最難聽、你絕不可能使用的字眼。把這些字通通寫下來，再把它們全部串成一段罵人的話。"},{"number":"104","title":"一場透過簡訊進行的爭論。"},{"number":"105","title":"我感到最有活力的時候是……"},{"number":"106","title":"描寫凌晨兩點時醫院裡的種種。"},{"number":"107","title":"此時此刻你最不想讓人知道的事。"},{"number":"108","title":"若有機會再次慶祝自己的十八歲生日，你會舉辦什麼樣的派對？你會邀請哪些人？"},{"number":"109","title":"給你十分鐘的時間抱怨，請以「＿＿＿＿真的很爛……」開頭。"},{"number":"110-1","title":"描寫你上學或上班時走的那段路。假裝自己是個……酒醉的人。"},{"number":"110-2","title":"……憤怒的人。"},{"number":"110-3","title":"……昏昏欲睡的人。"},{"number":"110-4","title":"……心碎的人。"},{"number":"111","title":"你結束了南投的登山之旅，冒著大雨開車回家。天色已晚，漆黑的山路上，好幾公里都沒有人煙。突然間，你的車陷入一個很深的泥坑，引擎轉速下降，接著熄了火。山裡沒有手機訊號，完全無法求援。過一陣子，你在後照鏡中看見一對頭燈靠近。一輛舊皮卡開到你的車子後方，停了下來，卻沒有人下車。"},{"number":"112","title":"選擇一個傷疤，寫下它背後的故事。"},{"number":"113","title":"想想「遼闊」這個詞。你的生活中有什麼是遼闊的？"},{"number":"114","title":"你人在印度，乘著電動三輪車。司機問：「在你們國家，是不是不管得什麼病都有藥可醫？」"},{"number":"115","title":"男子假扮成水電工。"},{"number":"116","title":"為什麼你最喜歡的書應該翻拍成電影？請寫一份提案。"},{"number":"117","title":"你有機會在棒球比賽期間，讓印有一則訊息的飛船飛過球場上空。你會寫些什麼？"},{"number":"118","title":"寫下五個表達後悔或遺憾的詞組。"},{"number":"119","title":"你十一歲的兒子超級喜歡狐猴，為什麼？"},{"number":"120","title":"描寫你最喜歡的上司，以及你從他身上學到什麼。"},{"number":"121","title":"你在寵物公園遛狗時，一位非常有魅力的狗主人向你走來。你們聊完天後，約好隔天要去海邊約會。你們倆帶著毛小孩到海灘碰面，結果牠們合不來。"},{"number":"122","title":"在不填入「天空」或「水」的情況下，將以下的句子寫六遍：「和＿＿＿＿一樣藍。」"},{"number":"123","title":"你的角色開的車子保險桿上，貼了哪些汽車貼紙？"},{"number":"124","title":"你被惡夢驚醒。夢裡，你最愛的人做了極其恐怖的事。"},{"number":"125","title":"你餓著肚子走進超市，看見了蘋果和桃子。你會買哪一種？為什麼？"},{"number":"126","title":"描述目前冰箱裡放最久的東西。"},{"number":"127","title":"你是一名牛仔詩人。寫一首詩，歌頌你的牛仔帽。"},{"number":"128","title":"寫一封信給岳母或婆婆，把所有你不敢當面對她說的話都寫進去。"},{"number":"129","title":"女子把鄰居家門前的樹砍了下來，因為住在樹上的鳥「快把她逼瘋了」。那棵樹是鄰居在三十年前種下的，用來紀念已故的母親。樹倒下時，鄰居正好回到家。十分鐘後，有人看見女子的鏈鋸出現在鄰居手上。中間發生了什麼事？"},{"number":"130","title":"為你身邊的一樣物品撰寫訃聞。"},{"number":"131","title":"你的院子裡有一張告示牌，上面寫著：「重要！今天千萬別出門。」上頭的字是你的筆跡，但你完全不記得自己寫過告示。你會怎麼做？"},{"number":"132","title":"你是臨時共乘社群的成員之一，今天輪到你開車。你未曾見過的人上了車。"},{"number":"133","title":"閉上雙眼，記住最先浮現的五件事物，例如聲音、感覺、氣味、突然冒出的想法。把它們記錄下來，接著花十分鐘寫作，把那五樣東西寫進文章裡。"},{"number":"134","title":"讓蓄奴的密西西比種植園農場主和納粹集中營守衛待在同一個房間。"},{"number":"135","title":"模仿 Ikea 說明書的風格，寫出一段感情的拆解步驟。"},{"number":"136","title":"你最喜歡的海灘。"},{"number":"137","title":"找一本不錯的雜誌，認真閱讀裡面的一篇長文，並用簡單的詞語總結每個段落。再把短語整理成一份清單，一眼就能看出文章架構。"},{"number":"138","title":"男子決定答應今天收到的每個社交邀約。"},{"number":"139","title":"快遞把包裹交給一名三十六歲的女子。三十分鐘後，她決定離家而去，不再回來。女子帶走的旅行包內裝了些什麼？"},{"number":"140","title":"把你的人生觀寫成一句廣告標語。"},{"number":"141","title":"一位祖母聞起來是什麼味道？"},{"number":"142","title":"列出讓你出汗的事物。"},{"number":"143","title":"她要求保持乾淨、整潔。"},{"number":"144","title":"他們睡在廚房地上。"},{"number":"145","title":"他待在羅文診所。"},{"number":"146","title":"女子讀完短箋，把紙張對折幾次，然後用腳把它推到水溝裡。"},{"number":"147","title":"男子忘了帶手機出門，把自己氣得牙癢癢，當天卻因此展開偉大的冒險。"},{"number":"148","title":"你收到一封很長的電子郵件，寄件人是你大學時期的男朋友，你們已經有二十年沒見。他向你說明近況，想知道你最近如何。當年你們交往時，他為了跟你在一起，搬到你讀大學的城市。兩週後，你有了新對象，把他給甩了，他也因此離開傷心地（但後來這位新對象也把你甩了）。前男友顯然很想跟你碰面，重新建立聯繫。寫下你們後續的通信和會面。"},{"number":"149","title":"你有史以來沖過最棒的澡。"},{"number":"150","title":"直到為時已晚，他才發現＿＿＿＿。"},{"number":"151","title":"你在一列以光速行駛的火車上度過了一週。下車時，已經是一百年後的未來。描述你看到的景象。"},{"number":"152","title":"一個你想問曾祖父的問題。"},{"number":"153","title":"今天是你父母的五十週年結婚紀念日，但就在昨天，你發現你爸出軌。你準備在敬酒時說什麼？"},{"number":"154","title":"找一部情境喜劇來看，錄下一小段兩位角色之間的對話，再謄寫下來。仔細觀察這段對話的質感——韻律、節奏，以及兩人說話的頓點。模仿這段對話的質感，創作自己的場景。"},{"number":"155","title":"回想你拜訪過的三座城市。想像這三處此時此刻正發生什麼事，將其寫下。"},{"number":"156","title":"生日派對上的死亡事件。"},{"number":"157","title":"如果劉銘傳穿越時空到了現代台灣，他會作何感想？描寫他在你家鄉度過的頭幾天。"},{"number":"158","title":"你的男朋友從小就在城市長大，沒有真的到過荒郊野外。你們兩人一起去爬大雪山。半夜，帳篷外傳來聲響。你探頭往外看，發現附近的野餐桌旁有一隻台灣黑熊。牠坐在地上吃你留在外面的三明治。男朋友先是害怕到整個人僵住，接著轉為發狂，開始收拾東西準備離開。接下來會如何發展？"},{"number":"159","title":"你可以和任何人交換生活，為期一週。你會和誰交換？為什麼？"},{"number":"160","title":"新當選的教宗是女人。這是怎麼發生的？"},{"number":"161","title":"列出你最喜歡的幾首歌。用其中一首的一句歌詞當作開頭，描寫一個場景。"},{"number":"162","title":"幸福的家庭並非完全相似。（譯註：改寫自俄國文豪托爾斯泰〔Leo Tolstoy〕的作品《安娜．卡列尼娜》〔Anna Karenina〕之開頭語。）"},{"number":"163","title":"回想你生命中發生過最糟的事。如果可以，你會改變哪些導致事件發生的因素？結果會有何不同？"},{"number":"164","title":"寫下你驚險躲過慘劇的經驗，但是改寫結局，讓慘劇發生。"},{"number":"165","title":"你的兒女不再是彼此最好的朋友。"},{"number":"166","title":"一位年輕人把網球丟進動物園的犀牛圍欄。犀牛媽媽誤食了網球，在接下來的四天內慢慢死去，留下一隻犀牛寶寶。這件事引起全國人民的悲痛和憤怒。寫下這位年輕人的故事。"},{"number":"167","title":"想想一位你每天都會見到卻不曾說過話的人，像是遛狗的鄰居、郵差或導護志工。用一個場景來描述他每天碰到你之前在做些什麼。"},{"number":"168","title":"昨天，你剛抵達陌生的國度。今天醒來時，發現自己人在公園長椅上，除了身上的衣服，其他家當都不見了。你最後的記憶是搭車離開機場時，司機請你喝了一杯果汁。"},{"number":"169","title":"選一位你最喜歡的文學角色，想像某個假日，他／她／牠坐在餐桌上跟你和家人一起用餐的景象。"},{"number":"170","title":"列出五種你最喜歡的氣味，再寫下這些味道讓你聯想到什麼。"},{"number":"171","title":"為某個故事裡的角色撰寫交友軟體的自我介紹。他在哪些部分會說謊或誇大？"},{"number":"172","title":"你往窗外一看，發現你的泳池裡有一具面朝下的浮屍。"},{"number":"173","title":"有人在跟蹤你。他是誰？他的目的是什麼？"},{"number":"174","title":"想像自己突然發展出某種強迫行為，例如囤物、購物症或是數停車格。試著透過你的敘述，讓這項行為顯得愉快。"},{"number":"175","title":"描述你有史以來看過最醜的穿搭。接著，想像某個你非常討厭的人穿著那套衣服，卻莫名其妙顯得很好看。你會說什麼來稱讚他？"},{"number":"176","title":"新聞快報：政府立法禁止使用含咖啡因的製品。專業醫師會建議民眾做什麼來保持清醒？撰寫一則新聞報導。"},{"number":"177","title":"你收到來自外太空的神祕訊息。裡面寫了些什麼？"},{"number":"178","title":"概述你支持的「第三勢力」候選人的四點政綱。"},{"number":"179","title":"你在一場戶外音樂會，一陣聲響打斷了演奏。描述音樂會的演出內容，以及干擾演出的聲音。"},{"number":"180","title":"你若毫無恐懼，會做出什麼事？"},{"number":"181","title":"某位親人或朋友過世了。他去世後，你看到能夠證明有來世或「超越存在」的某種跡象。你看到了什麼？"},{"number":"182","title":"你是個十二歲的小孩，看到外星人把你姐姐的腳踏車弄壞了。父母一定會認為你是罪魁禍首。試著說服他們外星人才是凶手。"},{"number":"183","title":"你最好的朋友出軌了，對象剛巧是你極度厭惡的有婦之夫。你決定寫一封不具名的 e-mail 給男人的太太，來結束這段婚外情。"},{"number":"184","title":"警方派員攻堅你家隔壁的民宅，查獲毒品、毒販和一隻寵物美洲豹。"},{"number":"185","title":"大家對你最大的誤解是什麼？寫出事情的真相。"},{"number":"186","title":"外面的暴動似乎平息下來。我們耐不住飢餓，決定外出找披薩來吃……"},{"number":"187","title":"兩位鄰居正在聊天氣。其中一人非常謙遜，另一人非常浮誇。兩人互相鄙視，但出於禮貌都不表露對彼此的厭惡。寫下他們之間的對話。"},{"number":"188","title":"花十分鐘創作一則故事，內容必須包含電子遊樂場、雪花和一隻走失的狗。"},{"number":"189","title":"創作一則約六百字的故事，內容必須包含鱷魚皮靴、烤麵包的味道，以及失望。"},{"number":"190-1","title":"從老師的觀點，寫五句成績單評語……給八歲的自己。"},{"number":"190-2","title":"……給十一歲的自己。"},{"number":"190-3","title":"……給十五歲的自己。"},{"number":"190-4","title":"……給十八歲的自己。"},{"number":"191","title":"你有哪項特質是自己小時候很討厭，長大後卻開始欣賞的？是什麼事讓你覺得那項特質其實沒那麼糟？"},{"number":"192","title":"你只看了一眼房東給你的字條，就決定搬出租屋處。字條上寫了什麼？"},{"number":"193","title":"說明你為何繼續跟你不愛的人在一起。"},{"number":"194","title":"你剛抵達妹妹在花蓮的家，她獨自住在一棟小屋裡。你們已有五年不見。一開門，你就發現她有嚴重的囤積症：屋裡的東西已經多到從地板堆到天花板了。"},{"number":"195","title":"你身上目前最強烈的感覺是什麼？在哪個部位？寫下你的感受。"},{"number":"196","title":"你在房門半開的房間裡，屋裡其他地方都在開派對。寫下你聽到的聲音。"},{"number":"197","title":"你是一位才華洋溢的語文暨創作學系教授兼系主任。你十六歲的女兒跟你說她的國文被當了。"},{"number":"198","title":"描述一樣尚未被發明的產品。"},{"number":"199","title":"碟仙告訴你的五件事。"},{"number":"200","title":"你家的青少年沒有收拾空的披薩紙盒和啤酒罐，全都留在客廳裡。寫一張字條給他們。"},{"number":"201","title":"寫一封信給你的房東，告訴他樓上一直傳來什麼聲音。"},{"number":"202","title":"等著過機場安檢。"},{"number":"203","title":"寫一首詩來歌頌你小時候愛吃的垃圾食物。"}];
-const views=['home','grammar','writing'];
-function showView(name){if(!views.includes(name))name='home';for(const v of views)document.getElementById(v+'-view').hidden=(v!==name);history.replaceState(null,'',name==='home'?location.pathname:location.pathname+'#'+name);window.scrollTo(0,0);}
+const views=['home','speaking','listening','reading','writing','grammar'];
+function renderView(name){
+  if(!views.includes(name))name='home';
+  for(const v of views)document.getElementById(v+'-view').hidden=(v!==name);
+  window.scrollTo(0,0);
+}
+function currentViewFromUrl(){return location.hash.slice(1) || 'home';}
+function showView(name){
+  if(!views.includes(name))name='home';
+  const target=name==='home' ? location.pathname+location.search : location.pathname+location.search+'#'+name;
+  if(location.pathname+location.search+location.hash!==target) history.pushState({view:name},'',target);
+  renderView(name);
+}
 for(const b of document.querySelectorAll('[data-view]')) b.addEventListener('click',()=>showView(b.dataset.view));
 const writingList=document.getElementById('writing-list');
 function renderWriting(filter=''){const key=filter.trim().toLocaleLowerCase();writingList.replaceChildren();let amount=0;const fragment=document.createDocumentFragment();for(const q of writingQuestions){if(key&&!(`${q.number} ${q.title}`).toLocaleLowerCase().includes(key))continue;amount++;const li=document.createElement('li');li.dataset.number=q.number;const id=document.createElement('span');id.className='question-id';id.textContent='#'+q.number;const body=document.createElement('span');body.className='question-body';body.textContent=q.title;li.append(id,body);fragment.append(li)}writingList.append(fragment);document.getElementById('question-count').textContent=`顯示 ${amount}／${writingQuestions.length} 題`;document.getElementById('no-matches').hidden=amount!==0;}
@@ -224,8 +219,9 @@ document.getElementById('draw-btn').addEventListener('click',()=>{
   lastDrawn=chosen;showDrawResult(writingQuestions[chosen]);
   document.getElementById('draw-btn').textContent='再抽一次';
 });
-showView(location.hash.replace('#',''));
-window.addEventListener('hashchange',()=>{const name=location.hash.replace('#','');if(views.includes(name))showView(name);});
+renderView(currentViewFromUrl());
+window.addEventListener('popstate',()=>renderView(currentViewFromUrl()));
+window.addEventListener('hashchange',()=>renderView(currentViewFromUrl()));
 
 // PWA: service worker works on HTTPS and localhost, not file:// previews.
 let installPrompt = null;
